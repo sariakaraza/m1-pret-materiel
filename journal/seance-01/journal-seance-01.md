@@ -33,7 +33,7 @@ Une ligne par étape, remplie pendant le travail.
 | Heure | Partie | Actions réalisées                                                                       | Difficulté rencontrée                                        | Solution trouvée                                                                                                                                                   |
 | ----- | ------ | --------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 20:05 | 1      | - Squelette `liste.html` complété, 3 nouveaux équipements saisis, validateur html passé | - le validateur html ne marche pas et renvoie une erreur 503 | - comme le message d'erreur provient directement des serveurs du W3C, j'ai effectué un test sur un validateur en ligne conseillé par le moteur de recherche google |
-|       | 2      |                                                                                         |                                                              |                                                                                                                                                                    |
+| 20:33 | 2      | - Squelette `formulaire.html` complété, ajout de mes équipements                        | - aucun                                                      |                                                                                                                                                                    |
 |       | 3      |                                                                                         |                                                              |                                                                                                                                                                    |
 |       | 4      |                                                                                         |                                                              |                                                                                                                                                                    |
 |       | 5      |                                                                                         |                                                              |                                                                                                                                                                    |
@@ -48,7 +48,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse : `id` comme son nom l'indique, sert à identifier un élément html, par exemple pour qu'on puisse l'utiliser dans les css; tandis que `name` sert à récupérer les données d'une formulaire. Dans php, c'est name qui nous servira.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
