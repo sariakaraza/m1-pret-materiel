@@ -30,20 +30,21 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 Une ligne par étape, remplie pendant le travail.
 
-| Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
-|---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
-| | 6 | | | |
+| Heure | Partie | Actions réalisées                                                                       | Difficulté rencontrée                                        | Solution trouvée                                                                                                                                                   |
+| ----- | ------ | --------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 20:05 | 1      | - Squelette `liste.html` complété, 3 nouveaux équipements saisis, validateur html passé | - le validateur html ne marche pas et renvoie une erreur 503 | - comme le message d'erreur provient directement des serveurs du W3C, j'ai effectué un test sur un validateur en ligne conseillé par le moteur de recherche google |
+|       | 2      |                                                                                         |                                                              |                                                                                                                                                                    |
+|       | 3      |                                                                                         |                                                              |                                                                                                                                                                    |
+|       | 4      |                                                                                         |                                                              |                                                                                                                                                                    |
+|       | 5      |                                                                                         |                                                              |                                                                                                                                                                    |
+|       | 6      |                                                                                         |                                                              |                                                                                                                                                                    |
 
 ### Questions posées par le TP
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
+> Réponse : `meta viewport` indique au navigateur mobile d'utiliser la largeur réelle de l'écran. Sans cette balise, le téléphone affiche la page comme sur un ordinateur, puis la réduit : tout devient minuscule.
+> On sépare `thead` et `tbody` pour mieux organiser le code car thead contient les titres et tbody contient les informations d'un tableau
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
