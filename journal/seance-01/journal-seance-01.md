@@ -5,7 +5,7 @@
 | **Numéro ETU**           | ETU003378                                       |
 | **Nom et prénom**        | RAZAKANDISA Sariaka Niaina                      |
 | **Date**                 | 21/12/2026                                      |
-| **Durée réelle**         |                                                 |
+| **Durée réelle**         | 4h50                                            |
 | **Dépôt public**         | https://github.com/sariakaraza/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md`        |
 | **Dernier commit**       |                                                 |
@@ -187,55 +187,58 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 **1. Quatre balises sémantiques de structure et leur rôle**
 
-> 
+> - `header` : en-tête de la page ou d'une section (titre, navigation)
+> - `nav` : barre de navigation
+> - `footer` : pieds de page
+> - `main` : contenu
 
 **2. Pourquoi associer `label` et champ avec `for` et `id` ?**
 
-> 
+> pour que label soit associe au champ de saisie, par exemple si on un champ email on sait que c'est associe au label email
 
 **3. Effet de `col-md-6` à 500 px, puis à 900 px**
 
-> 
+> a 500px il occupe plus de largeur et a 900px moins de largeur
 
 **4. Différence entre `container` et `container-fluid`**
 
-> 
+> container fluid prend toute la place de la largeur mais container seul depend du max definie par bootstrap
 
 **5. Priorité entre `style.css` et Bootstrap pour une même propriété**
 
-> 
+> c'est style.css qui est prioritaire a bootstrap
 
 **6. Intérêt et coût d'un framework CSS**
 
-> 
+> un framework css : reutilisable sauf si on veut quelque chose de specifique 
 
 ---
 
 ## 7. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
-- **Question à poser en début de séance 2** :
+- **Une notion maintenant claire** : Structure d'une page HTML
+- **Une notion encore floue** : Grille Bootstrap
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : formulaire.html, ligne 14
+- **Part du travail assistée par l'IA** (estimation en %) : 20%
+- **Question à poser en début de séance 2** : Comment mieux maitriser les mesures des grilles de bootstrap ?
 
 ### Niveau perçu après la séance
 
-| Compétence | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Compétence                        | 1   | 2   | 3   | 4   |
+| --------------------------------- | --- | --- | --- | --- |
+| Structure d'une page HTML         | ☐   | ☐   | ☐   | ☒   |
+| Formulaire HTML                   | ☐   | ☐   | ☐   | ☒   |
+| CSS (sélecteurs, boîte, priorité) | ☐   | ☐   | ☒   | ☐   |
+| Grille Bootstrap                  | ☐   | ☐   | ☒   | ☐   |
+| Tests responsive                  | ☐   | ☐   | ☒   | ☐   |
 
 ---
 
 ## 8. Liste de contrôle avant rendu
 
-- [ ] Pages validées sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-01/` du dépôt public
-- [ ] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
-- [ ] Sources placées dans `seance-01/`, commits poussés
+- [x] Pages validées sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-01/` du dépôt public
+- [x] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
+- [x] Sources placées dans `seance-01/`, commits poussés
 - [ ] Tag `seance-01` créé et poussé
