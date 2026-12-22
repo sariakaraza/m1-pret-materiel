@@ -37,7 +37,7 @@ Une ligne par étape, remplie pendant le travail.
 | 21:30 | 3      | - Ajout du navbar responsive, redirigeant vers 2 liens, + bouton de repli sur mobile <br>- ajout d'un div de container<br>- lignes rayées et en survol, avec les états en couleur<br>- ajout du bouton "voir" en bleu<br>- champ pleine largeur, deux dates cote a cote<br>- bouton principal plein<br>- footer discret, centré et séparé du contenu | - mon navbar ne fonctionnait pas au début car la documentation par défaut de bootstrap dans leur page était v6<br>- je n'ai pas su comment utiliser le "md" pour mettre cote a cote<br>- j'ai utilise card comme je l'ai vu dans la documentation mais ce n'etait pas suffisant pour avoir le resultat attendu | - j'ai revérifié avec l'IA et j'ai constaté qu'il fallait utiliser la v5 étant donné que c'était celui qui était dans mon lien<br>- comme bootstrap utilise une grille de 12 colonnes, on utilise col-md-6 (50% chacun)<br>- on ajoute d'autres classes au card comme text center pour centrer, text muted pour rendre discret et border 0 et py-3 pour mieux separer |
 | 23:35 | 4      | - captures des pages en mode appareil mobile et correction du debordement                                                                                                                                                                                                                                                                            | - aucun                                                                                                                                                                                                                                                                                                        |                                                                                                                                                                                                                                                                                                                                                                       |
 | 20:50 | 5      | - construction de la page detail.html                                                                                                                                                                                                                                                                                                                | - dans le card des details, les informations n'etaient pas tellement harmonieuses car la gestion des espacements n'etaient pas uniformes                                                                                                                                                                       | - ajouter la classe "mb-3" afin d'ajouter une marge en bas, card-body pour separer les card et border-top pour une bordure superieure                                                                                                                                                                                                                                 |
-|       | 6      |                                                                                                                                                                                                                                                                                                                                                      |                                                                                                                                                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                       |
+| 22:00 | 6      | - activer le theme sombre                                                                                                                                                                                                                                                                                                                            | - je n'ai pas trouve la documentation qui pouvait m'aider dans bootstrap afin d'ecrire ces lignes de code                                                                                                                                                                                                      | - j'ai demande a l'IA de me montrer les lignes de code JS permettant d'activer ce dark theme, tout en lui demandant d'expliquer chaque ligne generee                                                                                                                                                                                                                  |
 
 ### Questions posées par le TP
 
@@ -123,6 +123,31 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée** : ajout de mb-2 dans la balise li. Rejetée : ce n'etait pas essentiel car c'est la differenciation dans les card qui etaient recherches mais l'affichage des listes etaient deja correcte
 - **Vérification effectuée** : test dans le navigateur
 - **Apprentissage** : m : margin, b : bottom, mb-3 : marge en bas. dans bootstrap, niveux d'espacement mb-3 = moyen
+
+### Échange n° 5
+
+- **Partie / niveau** : Partie 6, niveau 3
+- **Essai seul avant le prompt** : 10mn, j'ai regarde la documentation bootstrap pour activer le dark theme mais je n'ai pas trouve ce dont j'avais besoin donc je n'ai pas réussi à basculer le theme
+- **Prompt envoyé** : "en se basant de bootstrap v5, peux tu me montrer via environ 10 lignes de codes, tout en m'expliquant le fonctionnement de chaque ligne, comment activer `data-bs-theme="dark"` avec un bouton de bascule en JavaScript"
+- **Réponse retenue** : 
+```html
+<button id="themeBtn" class="btn btn-dark">Mode Sombre</button>
+
+<script>
+    const btn = document.getElementById('themeBtn');
+
+    btn.addEventListener('click', function() {
+        const html = document.documentElement;
+        const theme = html.getAttribute('data-bs-theme');
+        const newTheme = theme === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-bs-theme', newTheme);
+        btn.textContent = newTheme === 'dark' ? 'Mode clair' : 'Mode sombre';
+    });
+</script>
+```
+- **Réponse rejetée ou modifiée** : -
+- **Vérification effectuée** : test dans le navigateur et relecture du code genere par l'IA
+- **Apprentissage** : l'IA est un outil qui nous aide a coder mais ne doit pas remplacer notre reflexion, lorsqu'on demande on doit comprendre ce qu'il nous rend
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
@@ -137,9 +162,14 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 5. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
+- **Défi choisi** (A, B, C ou D) : A
 - **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-01/captures/`) :
+	- J'ai regarde la documentation bootstrap pour activer le dark theme mais je n'ai pas trouve ce dont j'avais besoin donc j'ai fait appel a l'IA
+	- J'ajoute data-bs-theme="light" dans l'en-tete html afin de mettre le theme en clair par defaut
+	- J'ai envoye le prompt suivant a l'IA : "en se basant de bootstrap v5, peux tu me montrer via environ 10 lignes de codes, tout en m'expliquant le fonctionnement de chaque ligne, comment activer `data-bs-theme="dark"` avec un bouton de bascule en JavaScript"
+	- L'IA m'a rendu un code, j'ai lu les explications puis j'ai rajoute dans mon code
+	- J'ai fait le test dans le navigateur
+- **Résultat** (captures dans `journal/seance-01/captures/`) : dark-theme.png
 - **Limites constatées** :
 
 Pour le défi C (Tailwind), complétez la comparaison :

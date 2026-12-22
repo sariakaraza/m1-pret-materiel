@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-bs-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,7 +30,21 @@
             </li>
         </ul>
         </div>
+        <button id="themeBtn" class="btn btn-dark">Mode Sombre</button>
+
+        <script>
+            const btn = document.getElementById('themeBtn');
+
+            btn.addEventListener('click', function() {
+                const html = document.documentElement;
+                const theme = html.getAttribute('data-bs-theme');
+                const newTheme = theme === 'dark' ? 'light' : 'dark';
+                html.setAttribute('data-bs-theme', newTheme);
+                btn.textContent = newTheme === 'dark' ? 'Mode Clair' : 'Mode Sombre';
+            });
+        </script>
     </div>
+
     </nav>
   </div>
 
