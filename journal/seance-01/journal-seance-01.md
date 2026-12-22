@@ -36,7 +36,7 @@ Une ligne par étape, remplie pendant le travail.
 | 20:33 | 2      | - Squelette `formulaire.html` complété, ajout de mes équipements                                                                                                                                                                                                                                                                                     | - aucun                                                                                                                                                                                                                                                                                                        |                                                                                                                                                                                                                                                                                                                                                                       |
 | 21:30 | 3      | - Ajout du navbar responsive, redirigeant vers 2 liens, + bouton de repli sur mobile <br>- ajout d'un div de container<br>- lignes rayées et en survol, avec les états en couleur<br>- ajout du bouton "voir" en bleu<br>- champ pleine largeur, deux dates cote a cote<br>- bouton principal plein<br>- footer discret, centré et séparé du contenu | - mon navbar ne fonctionnait pas au début car la documentation par défaut de bootstrap dans leur page était v6<br>- je n'ai pas su comment utiliser le "md" pour mettre cote a cote<br>- j'ai utilise card comme je l'ai vu dans la documentation mais ce n'etait pas suffisant pour avoir le resultat attendu | - j'ai revérifié avec l'IA et j'ai constaté qu'il fallait utiliser la v5 étant donné que c'était celui qui était dans mon lien<br>- comme bootstrap utilise une grille de 12 colonnes, on utilise col-md-6 (50% chacun)<br>- on ajoute d'autres classes au card comme text center pour centrer, text muted pour rendre discret et border 0 et py-3 pour mieux separer |
 | 23:35 | 4      | - captures des pages en mode appareil mobile et correction du debordement                                                                                                                                                                                                                                                                            | - aucun                                                                                                                                                                                                                                                                                                        |                                                                                                                                                                                                                                                                                                                                                                       |
-|       | 5      |                                                                                                                                                                                                                                                                                                                                                      |                                                                                                                                                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                       |
+| 20:50 | 5      | - construction de la page detail.html                                                                                                                                                                                                                                                                                                                | - dans le card des details, les informations n'etaient pas tellement harmonieuses car la gestion des espacements n'etaient pas uniformes                                                                                                                                                                       | - ajouter la classe "mb-3" afin d'ajouter une marge en bas, card-body pour separer les card et border-top pour une bordure superieure                                                                                                                                                                                                                                 |
 |       | 6      |                                                                                                                                                                                                                                                                                                                                                      |                                                                                                                                                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                       |
 
 ### Questions posées par le TP
@@ -89,6 +89,40 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée** : d'autres classes comme rounded-0 etait propose par l'IA. Rejetée : retirer les coins arrondis ne faisait pas partie de l'objectif de cette derniere
 - **Vérification effectuée** : test dans le navigateur
 - **Apprentissage** : text muted rend un texte avec une apparence legere
+
+### Échange n° 4
+
+- **Partie / niveau** : Partie 5, niveau 2
+- **Essai seul avant le prompt** : 18mn, j'ai utilise les div pour faire des espacements dans les card, malheureusement les marges restaient quand meme petites et la vue n'etait ni uniforme ni facile a lire
+- **Prompt envoyé** : "comment ameliorer cette partie le plus simplement possible en ajoutant des espacements dans le card :  
+```html
+<div>  
+<div>  
+<a class="btn btn-outline-secondary" href="liste.html">← Retour à la liste</a>  
+</div>
+
+<div class="card" style="width: 18rem;">  
+<div class="card-body">  
+<h5 class="card-title">VP-001 · Vidéoprojecteur  
+<span class="badge text-bg-success">Disponible</span>  
+</h5>  
+<h6 class="card-subtitle mb-2 text-body-secondary">Salle B12 · acheté en 2023</h6>  
+<a class="btn btn-primary" href="formulaire.html">Emprunter</a>  
+</div>
+
+<h6>Historique des prêts</h6>  
+<ul>  
+<li>Rakoto · 12/11 → 14/11 </li>  
+<li>Rasoa · 03/11 → 05/11</li>  
+</ul>  
+</div>  
+</div>
+```
+"
+- **Réponse retenue** : utiliser principalement mb-3 pour les marges et card-body pour separer les card et border-top pour une bordure superieure
+- **Réponse rejetée ou modifiée** : ajout de mb-2 dans la balise li. Rejetée : ce n'etait pas essentiel car c'est la differenciation dans les card qui etaient recherches mais l'affichage des listes etaient deja correcte
+- **Vérification effectuée** : test dans le navigateur
+- **Apprentissage** : m : margin, b : bottom, mb-3 : marge en bas. dans bootstrap, niveux d'espacement mb-3 = moyen
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
