@@ -29,15 +29,15 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ## 2. Journal des étapes
 
-| Heure | Partie | Actions réalisées                                                                                                                                                                                                 | Difficulté rencontrée                                      | Solution trouvée                                                                                                         |
-| ----- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| 17:30 | 1      | - completer les trous pour les 3 fichiers<br>- execution du php init.php, pret.sqlite existe et n'apparait pas dans git status grace au gitignore<br>- relance du php init.php sans que .sqlite ne soit versionné | - je ne me suis pas rappelee des ecritures de fonction pdo | - j'ai demande a l'IA de me donner un exemple de fonctions pour l'ecriture pdo et elle m'a expliqué les modes de pdo<br> |
-| 18:15 | 2      | - completer les trous pour liste.php en ajoutant les pastilles de couleur sans l'etat et un message si la liste est vide                                                                                          |                                                            |                                                                                                                          |
-|       | 3      |                                                                                                                                                                                                                   |                                                            |                                                                                                                          |
-|       | 4      |                                                                                                                                                                                                                   |                                                            |                                                                                                                          |
-|       | 5      |                                                                                                                                                                                                                   |                                                            |                                                                                                                          |
-|       | 6      |                                                                                                                                                                                                                   |                                                            |                                                                                                                          |
-|       | 7      |                                                                                                                                                                                                                   |                                                            |                                                                                                                          |
+| Heure | Partie | Actions réalisées                                                                                                                                                                                                                                                                                                                                                                                                    | Difficulté rencontrée                                                                                                                                     | Solution trouvée                                                                                                                                                                                                           |
+| ----- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 17:30 | 1      | - completer les trous pour les 3 fichiers<br>- execution du php init.php, pret.sqlite existe et n'apparait pas dans git status grace au gitignore<br>- relance du php init.php sans que .sqlite ne soit versionné                                                                                                                                                                                                    | - je ne me suis pas rappelee des ecritures de fonction pdo                                                                                                | - j'ai demande a l'IA de me donner un exemple de fonctions pour l'ecriture pdo et elle m'a expliqué les modes de pdo<br>                                                                                                   |
+| 18:15 | 2      | - completer les trous pour liste.php en ajoutant les pastilles de couleur sans l'etat et un message si la liste est vide                                                                                                                                                                                                                                                                                             |                                                                                                                                                           |                                                                                                                                                                                                                            |
+| 18:45 | 3      | - Page formulaire.php et traite le POST<br>- Liste deroulante qui affiche les equipements disponibles depuis la base<br>- Preselectionner un equipement depuis l'id prescrit en URL<br>- Validation nom, email, dates, equipement dispo avec les messages d'alerte et valeurs conservees<br>- Effectuer 2 transactions : Insert prets et update d'equipement avec requetes preparees<br>- Redirection vers liste.php | - difficulte dans la syntaxe de preselection<br>- je ne sais pas comment faire la verification d'un email valide<br>- Gestion de 2 transactions a la fois | - j'ai demande a l'IA un exemple de code pour preslectionner selon l'id en url<br>- documentation IA pour avoir la fonction de validation email<br>- j'ai regarde des exemples effectues dans les anciens projets realises |
+|       | 4      |                                                                                                                                                                                                                                                                                                                                                                                                                      |                                                                                                                                                           |                                                                                                                                                                                                                            |
+|       | 5      |                                                                                                                                                                                                                                                                                                                                                                                                                      |                                                                                                                                                           |                                                                                                                                                                                                                            |
+|       | 6      |                                                                                                                                                                                                                                                                                                                                                                                                                      |                                                                                                                                                           |                                                                                                                                                                                                                            |
+|       | 7      |                                                                                                                                                                                                                                                                                                                                                                                                                      |                                                                                                                                                           |                                                                                                                                                                                                                            |
 
 ### Questions posées par le TP
 
@@ -51,7 +51,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : apres F5, la page de liste est rechargee. Sans redirection, ca pourrait s'enregistrer une deuxieme fois.
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
@@ -65,14 +65,14 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ## 3. Tests du formulaire (partie 3)
 
-| Test | Résultat observé | Conforme au cahier des charges ? |
-|---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Test                                                                             | Résultat observé                                                               | Conforme au cahier des charges ? |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | -------------------------------- |
+| Formulaire vide                                                                  | messages d'alerte et pas de pret enregistre                                    | oui                              |
+| E-mail invalide                                                                  | message d'alerte que l'email est invalide                                      | oui                              |
+| Retour antérieur à la sortie                                                     | message d'erreur que la date de retour ne doit pas être antérieure à la sortie | oui                              |
+| Prêt valide : prêt enregistré, état de l'équipement modifié                      | pret enregistre et etat equipement devient "Prêté"                             | oui                              |
+| Actualisation (F5) après enregistrement                                          | pas d'enregistrement de 2e pret                                                | oui                              |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | refus d'enregistrement et message d'erreur                                     | oui                              |
 
 ---
 
@@ -112,14 +112,47 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
+- **Partie / niveau** : partie 3, niveau 2
+- **Essai seul avant le prompt** : 10min. Je n'ai pas su integrer la syntaxe de preselection
+- **Prompt envoyé** : "dans mon URL, par exemple j'ai : formulaire.php?equipement=3. j'ajoute : $equipementSelectionne = $_GET['equipement'] ?? null; dans le php avant le html, comment faire si dans un select , j'affiche l'equipement preselectionne?"
 - **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+  ```html
+  <select class="form-select" id="equipement" name="equipement">
 
+    <option value="">-- Choisir un équipement --</option>
+
+    <?php foreach ($equipements as $eq): ?>
+
+        <option 
+            value="<?= $eq['id'] ?>"
+            <?= $equipementSelectionne == $eq['id'] ? 'selected' : '' ?>
+        >
+            <?= e($eq['designation']) ?>
+        </option>
+
+    <?php endforeach; ?>
+
+</select>
+  ```
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** : relecture du code
+- **Apprentissage** : j'ai demande l'IA l'explication de cette syntaxe car je n'ai pas reussi a le visualiser : 
+```html
+<option 
+            value="<?= $eq['id'] ?>"
+            <?= $equipementSelectionne == $eq['id'] ? 'selected' : '' ?>
+        >
+```
+
+### Échange n° 3
+
+- **Partie / niveau** : partie 3, niveau 2
+- **Essai seul avant le prompt** (durée, résultat) : 10min. Je ne sais pas comment faire la verification d'un email valide et j'ai tout simplement utilise une verification ou le champ doit etre obligatoire.
+- **Prompt envoyé** : "quelle est la fonction en php qui permet de verifier un email valide"
+- **Réponse retenue** (résumé) :La fonction PHP qui permet de valider une adresse e-mail est **`filter_var()`** avec le filtre **`FILTER_VALIDATE_EMAIL`**.
+- **Réponse rejetée ou modifiée**, avec la raison : -
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : test dans le navigateur
+- **Apprentissage** (une phrase, avec vos mots) : filter_var applique un filtre a une valeur et filter_validate_email verifie le format email
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
