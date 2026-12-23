@@ -17,33 +17,33 @@
 
 Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (je pourrais l'enseigner).
 
-| Compétence | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Compétence                             | 1   | 2   | 3   | 4   |
+| -------------------------------------- | --- | --- | --- | --- |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐   | ☐   | ☒   | ☐   |
+| Connexion et requêtes avec PDO         | ☐   | ☒   | ☐   | ☐   |
+| Requêtes préparées                     | ☐   | ☐   | ☒   | ☐   |
+| Traitement d'un formulaire POST        | ☐   | ☐   | ☐   | ☒   |
+| Échappement et failles XSS             | ☒   | ☐   | ☐   | ☐   |
 
 ---
 
 ## 2. Journal des étapes
 
-| Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
-|---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
-| | 6 | | | |
-| | 7 | | | |
+| Heure | Partie | Actions réalisées                                                                                                                                                                                                 | Difficulté rencontrée                                      | Solution trouvée                                                                                                         |
+| ----- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| 17:30 | 1      | - completer les trous pour les 3 fichiers<br>- execution du php init.php, pret.sqlite existe et n'apparait pas dans git status grace au gitignore<br>- relance du php init.php sans que .sqlite ne soit versionné | - je ne me suis pas rappelee des ecritures de fonction pdo | - j'ai demande a l'IA de me donner un exemple de fonctions pour l'ecriture pdo et elle m'a expliqué les modes de pdo<br> |
+|       | 2      |                                                                                                                                                                                                                   |                                                            |                                                                                                                          |
+|       | 3      |                                                                                                                                                                                                                   |                                                            |                                                                                                                          |
+|       | 4      |                                                                                                                                                                                                                   |                                                            |                                                                                                                          |
+|       | 5      |                                                                                                                                                                                                                   |                                                            |                                                                                                                          |
+|       | 6      |                                                                                                                                                                                                                   |                                                            |                                                                                                                          |
+|       | 7      |                                                                                                                                                                                                                   |                                                            |                                                                                                                          |
 
 ### Questions posées par le TP
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse : php init.php lancé la premiere fois crée le script s'il n'existe pas et etablie la connexion puis execute le schema.sql, et affiche : Base créée : 4 équipements. Tandis que lorsqu'on lance une seconde fois, on voit dans le schema.sql drop table if exists, c'est a dire, on supprime les tables existantes puis on recree et les donnees sont de nouveau inserees donc il y a une reinitialisation. `PDO::ERRMODE_EXCEPTION` declanche le try/catch. `.sqlite` n'est pas versionne car ca contient des donnees de la base de donnees qui changent a chaque nouvelle action , c'est pourquoi on le met dans le .gitignore.
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
@@ -102,13 +102,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** : partie 1, niveau 1
+- **Essai seul avant le prompt** (durée, résultat) : 10min. J'ai oublié comment écrire une fonction de connexion pdo.
+- **Prompt envoyé** : "peux-tu me montrer un exemple pour ecrire une fonction de fonction de connexion pdo"
+- **Réponse retenue** (résumé) : l'IA a donné deux exemples de code et m'a explique le code fourni et j'ai trouve dedans ce qui me manquait
+- **Réponse rejetée ou modifiée**, avec la raison : -
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : relecture du code + je n'ai pas eu d'erreur dans la syntaxe et quand j'ai lance php init.php et je n'ai pas eu d'erreur sur cela
+- **Apprentissage** (une phrase, avec vos mots) : le code fourni par l'IA n'est pas a copier-coller mais on doit comprendre ce qu'il donne parce que la reponse est egalement dans les exemples donnés.
 
 ### Échange n° 2
 
