@@ -1,3 +1,9 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+?>
 <!DOCTYPE html>
 <html lang="fr" data-bs-theme="light">
 <head>
@@ -51,31 +57,33 @@
   <div>
     <h2>Équipements</h2>
     <div class="table-responsive">
-        <table class="table table-striped table-hover">
-          <thead>
-            <tr>
-              <th>Référence</th><th>Désignation</th><th>État</th><th>Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>VP-001</td><td>Vidéoprojecteur</td><td class="table-success">Disponible</td>
-              <td><a class="btn btn-primary" href="detail.html">Voir</a></td>
-            </tr>
-            <tr>
-              <td>OR-001</td><td>Ordinateur</td><td class="table-danger">En panne</td>
-              <td><a class="btn btn-primary" href="detail.html">Voir</a></td>
-            </tr>
-            <tr>
-              <td>MI-001</td><td>Microscope</td><td class="table-success">Disponible</td>
-              <td><a class="btn btn-primary" href="detail.html">Voir</a></td>
-            </tr>
-            <tr>
-              <td>BE-001</td><td>Bécher</td><td class="table-warning    x">Prêté</td>
-              <td><a class="btn btn-primary" href="detail.html">Voir</a></td>
-            </tr>
-          </tbody>
-        </table>
+        <?php if(empty($equipements)): ?>
+          <p>Aucun équipement</p>
+        <?php else: ?>  
+          <table class="table table-striped table-hover">
+            <thead>
+              <tr>
+                <th>Référence</th><th>Désignation</th><th>État</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php foreach ($equipements as $eq): ?>
+                <tr>
+                  <td><?= e($eq['reference']) ?></td>
+                  <td><?= e($eq['designation']) ?></td>
+                  <?php if ($eq['etat'] === 'Disponible'): ?>
+                    <td class="table-success"><?= e($eq['etat']) ?></td>
+                  <?php elseif ($eq['etat'] === 'En panne'): ?>
+                    <td class="table-danger"><?= e($eq['etat']) ?></td>
+                  <?php else: ?>
+                    <td class="table-warning"><?= e($eq['etat']) ?></td>
+                  <?php endif; ?>  
+                  <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+                </tr>
+              <?php endforeach; ?>
+            </tbody>
+          </table>
+        <?php endif; ?>  
     </div>
   </div>
 
