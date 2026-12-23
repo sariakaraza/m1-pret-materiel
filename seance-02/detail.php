@@ -23,10 +23,10 @@
             <a class="nav-link" href="#">Accueil</a>
             </li>
             <li class="nav-item">
-            <a class="nav-link" href="liste.html">Équipements</a>
+            <a class="nav-link" href="liste.php">Équipements</a>
             </li>
             <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="formulaire.html">Nouveau prêt</a>
+            <a class="nav-link active" aria-current="page" href="formulaire.php">Nouveau prêt</a>
             </li>
         </ul>
         <button id="themeBtn" class="btn btn-dark">Mode Sombre</button>
@@ -50,7 +50,7 @@
 
   <div>
     <div class="mb-3"> 
-        <a class="btn btn-outline-secondary" href="liste.html">← Retour à la liste</a>
+        <a class="btn btn-outline-secondary" href="liste.php">← Retour à la liste</a>
     </div>
 
     <div class="card" style="width: 18rem;">
@@ -59,7 +59,7 @@
                 <span class="badge text-bg-success">Disponible</span>
             </h5>
             <h6 class="card-subtitle mb-3 text-body-secondary">Salle B12 · acheté en 2023</h6>
-            <a class="btn btn-primary" href="formulaire.html">Emprunter</a>    
+            <a class="btn btn-primary" href="formulaire.php">Emprunter</a>    
         </div>
 
         <div class="card-body border-top">

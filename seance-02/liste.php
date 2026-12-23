@@ -29,10 +29,10 @@ $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetc
             <a class="nav-link" href="#">Accueil</a>
             </li>
             <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="liste.html">Équipements</a>
+            <a class="nav-link active" aria-current="page" href="liste.php">Équipements</a>
             </li>
             <li class="nav-item">
-            <a class="nav-link" href="formulaire.html">Nouveau prêt</a>
+            <a class="nav-link" href="formulaire.php">Nouveau prêt</a>
             </li>
         </ul>
         <button id="themeBtn" class="btn btn-dark">Mode Sombre</button>
