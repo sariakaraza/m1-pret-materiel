@@ -224,9 +224,13 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
+- **Défi choisi** (A, B, C ou D) : A
 - **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-02/captures/`) :
+  - creer retour.php
+  - ajout d'un bouton "Enregistrer le retour" dans historique des prets (en cours)
+  - envoi de l'id du pret vers retour.php grace a une requete POST
+  - enregistrer la date retour et updater l'etat de l'equipement a "Disponible"
+- **Résultat** (captures dans `journal/seance-02/captures/`) : bouton-enregistrer-retour.png, resultat-apres-enregistrement.png
 - **Limites constatées** :
 
 ---
