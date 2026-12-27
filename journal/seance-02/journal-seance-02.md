@@ -4,11 +4,11 @@
 | ----------------------------- | ----------------------------------------------- |
 | **Numéro ETU**                | ETU003378                                       |
 | **Nom et prénom**             | RAZAKANDISA Sariaka Niaina                      |
-| **Date**                      |                                                 |
-| **Durée réelle**              |                                                 |
+| **Date**                      | 23/12/2026 et 27/12/2026                        |
+| **Durée réelle**              | 4h55                                            |
 | **Dépôt public**              | https://github.com/sariakaraza/m1-pret-materiel |
 | **Chemin de ce journal**      | `journal/seance-02/journal-seance-02.md`        |
-| **Dernier commit**            |                                                 |
+| **Dernier commit**            | Séance 2 : Commit avant tag                     |
 | **Système et version de PHP** | Linux, PHP 8.3.6                                |
 
 ---
@@ -296,4 +296,4 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 - [x] Journal placé dans `journal/seance-02/` du dépôt public
 - [x] Captures dans `journal/seance-02/captures/`
 - [x] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
-- [ ] Tag `seance-02` créé et poussé
+- [x] Tag `seance-02` créé et poussé
