@@ -4,7 +4,7 @@ require __DIR__ . '/inc/db.php';
 $pdo = connecter();
 $equipements = $pdo->query("SELECT * FROM equipements WHERE etat = 'Disponible'")->fetchAll();
 
-$equipementSelectionne = $_POST['equipement'] ?? $_GET['equipement'] ?? null;
+$equipementSelectionne = $_POST['equipement'] ?? $_GET['id'] ?? null;
 
 $erreurs = [];
 
@@ -59,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute([$equipement]);
             $pdo->commit();
     
-            header('Location: liste.php');
+            header('Location: detail.php?id=' . $equipement);
             exit;
     
         } catch (Exception $e) {

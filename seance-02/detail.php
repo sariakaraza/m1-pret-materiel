@@ -1,3 +1,36 @@
+<?php
+
+require __DIR__ . '/inc/db.php';
+
+$equipement_id = $_GET['id'] ?? null;
+
+$pdo = connecter();
+if (!$equipement_id || !filter_var($equipement_id, FILTER_VALIDATE_INT)) {
+    http_response_code(404);
+    $erreur = "Identifiant invalide ou inexistant";
+} else {
+    $stmt = $pdo->prepare("
+        SELECT *
+        FROM equipements
+        WHERE id = ?
+    ");
+
+    $stmt->execute([$equipement_id]);
+    $equipement = $stmt->fetch(PDO::FETCH_ASSOC);
+}
+
+if ($equipement) {
+    $stmt = $pdo->prepare("
+        SELECT *
+        FROM prets
+        WHERE equipement_id = ?
+        ORDER BY date_sortie DESC
+    ");
+
+    $stmt->execute([$equipement_id]);
+    $historique = $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+?>
 <!DOCTYPE html>
 <html lang="fr" data-bs-theme="light">
 <head>
@@ -53,22 +86,48 @@
         <a class="btn btn-outline-secondary" href="liste.php">← Retour à la liste</a>
     </div>
 
-    <div class="card" style="width: 18rem;">
-        <div class="card-body">
-            <h5 class="card-title mb-3">VP-001 · Vidéoprojecteur
-                <span class="badge text-bg-success">Disponible</span>
-            </h5>
-            <h6 class="card-subtitle mb-3 text-body-secondary">Salle B12 · acheté en 2023</h6>
-            <a class="btn btn-primary" href="formulaire.php">Emprunter</a>    
+    <?php if (isset($erreur)): ?>
+        <div class="alert alert-danger">
+            <?= e($erreur) ?>
         </div>
 
-        <div class="card-body border-top">
-            <h6 class="mb-3">Historique des prêts</h6>
-            <ul class="mb-0">
-                <li>Rakoto · 12/11 → 14/11 </li>
-                <li>Rasoa  · 03/11 → 05/11</li>
-            </ul>
+    <?php else: ?>
+    <div class="card" style="width: 18rem;">
+        <div class="card-body">
+            <h5 class="card-title mb-3">
+                <?= e($equipement['reference']) ?> · <?= e($equipement['designation']) ?>
+                <span class="badge text-bg-success"><?= e($equipement['etat']) ?></span>
+            </h5>
+            <h6 class="card-subtitle mb-3 text-body-secondary"><?= e($equipement['emplacement']) ?></h6>
+            <?php if ($equipement['etat'] === 'Disponible'): ?>
+                <a class="btn btn-primary" href="formulaire.php?id=<?= $equipement['id'] ?>">
+                    Emprunter
+                </a>
+            <?php endif; ?>
         </div>
+    </div>
+
+    <?php endif; ?>
+
+    <div class="card-body border-top">
+        <h6 class="mb-3">Historique des prêts</h6>
+        <ul class="mb-0">
+            <?php if (empty($historique)): ?>
+                <li class="text-muted">Aucun prêt enregistré.</li>
+            <?php else: ?>
+                <?php foreach ($historique as $pret): ?>
+                    <li>
+                        <?= e($pret['emprunteur']) ?> · <?= e($pret['date_sortie']) ?>
+                        →
+                        <?php if ($pret['date_retour_effective']): ?>
+                            <?= e($pret['date_retour_effective']) ?>
+                        <?php else: ?>
+                            En cours
+                        <?php endif; ?>
+                    </li>
+                <?php endforeach; ?>
+            <?php endif; ?>
+        </ul>
     </div>
   </div>
 
