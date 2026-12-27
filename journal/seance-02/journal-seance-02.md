@@ -239,27 +239,29 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> 
+> GET : on envoie dans l'URL et on recupere ce que l'on voit. POST : si on veut que la variable passee ne soit pas visible par les utilisateurs par exemple sur l'URL navigateur. 
+> Usage GET : $equipement_id = $GET['id'] ?? null; Recuperation de l'id de l'equipement utilise dans detail.php
+> Usage POST : <form action="retour.php" method="POST" class="d-inline">; Pour envoyer l'id pour l'enregistrement du retour.
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
-> 
+> Une requete preparee parce que ca protege contre les injections sql
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
-> 
+> htmlspecialchars protege contre les caracteres speciaux ,les XSS et previlige l'echappement
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
-> 
+> on redirige apres un POST reussi, parce qu'il faut qu'on visualise quels sont ses valeurs vraiment enregistres mais aussi pour eviter que la page renvoie une nouvelle fois le form et fait 2 enregistrements
 
 **5. Différence entre `include` et `require`**
 
-> 
+> include : le script s'execute meme le fichier qu'on inclut est introuvable, tandis que require bloque l'execution et rend une erreur si le fichier est introuvable.
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+> on doit separer les fonctions dans d'autres fichiers, la page pour l'interface de l'html ne doit pas etre melange avec la page des requetes sql parce que chacun a ses roles et on doit structure selon chaque besoin.
 
 ---
 
