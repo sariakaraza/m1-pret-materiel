@@ -2,7 +2,15 @@
 require __DIR__ . '/inc/db.php';
 
 $pdo = connecter();
-$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+$q = $_GET['q'] ?? '';
+$sql = "SELECT * FROM equipements
+        WHERE designation LIKE :q
+        ORDER BY reference";
+$stmt = $pdo->prepare($sql);
+$stmt->execute([
+    'q' => '%' . $q . '%'
+]);
+$equipements = $stmt->fetchAll();
 
 $titre = "Équipements";
 $pageActive = "liste";
@@ -15,6 +23,20 @@ require __DIR__ . '/inc/header.php';
         <?php if(empty($equipements)): ?>
           <p>Aucun équipement</p>
         <?php else: ?>  
+          <form method="GET" action="liste.php" class="mb-3">
+            <div class="input-group">
+                <input
+                    type="text"
+                    name="q"
+                    class="form-control"
+                    placeholder="Rechercher un équipement..."
+                    value="<?= e($q) ?>"
+                >
+                <button type="submit" class="btn btn-primary">
+                    Rechercher
+                </button>
+            </div>
+        </form>
           <table class="table table-striped table-hover">
             <thead>
               <tr>
