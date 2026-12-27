@@ -78,6 +78,12 @@ require __DIR__ . '/inc/header.php';
                             <?= e($pret['date_retour_effective']) ?>
                         <?php else: ?>
                             En cours
+                            <form action="retour.php" method="POST" class="d-inline">
+                                <input type="hidden" name="pret_id" value="<?= (int) $pret['id'] ?>">
+                                <button type="submit" class="btn btn-sm btn-success">
+                                    Enregistrer le retour
+                                </button>
+                            </form>
                         <?php endif; ?>
                     </li>
                 <?php endforeach; ?>

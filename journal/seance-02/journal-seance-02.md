@@ -37,7 +37,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 19:15 | 4      | - detail.php recoit l'id et affichera : la référence, la désignation et l'état de l'équipement<br>- message d'erreur lorsque l'identifiant est invalide ou n'existe pas<br>- afficher l'historique des prets du plus recent en premier <br>- afficher le bouton emprunter si l'equipement est disponible <br>- redirection detail -> formulaire avec l'equipement preselectionne<br>- redirection formulaire -> detail apres pret                                                                                                                                |                                                                                                                                                           |                                                                                                                                                                                                                            |
 | 22:30 | 5      | - factorisaton des pages                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |                                                                                                                                                           |                                                                                                                                                                                                                            |
 | 23:05 | 6      | - ajout de formulaire de recherche avec la designation par methode GET<br>- on a effectue une concatenation direct de `q`, et les resultats etaient correct<br>- quand on ajoute `' OR '1'='1` ca affiche tous les equipements<br>- on a cree une requete preparee avec prepare() et execute()<br>- on enleve la fonction e() et on enregistre un emprunteur <script>alert('XSS')</script> , et le navigateur a interprete le contenu comme du vrai code html et non un simple texte, du coup j'ai repris la fonction e() pour echapper les caracteres speciaux. | - je n'ai pas su faire la requete preparee en me basant de l'injection SQL                                                                                | - j'ai demande a l'IA de me preparer une requete preparee et en me l'expliquant, et on a utilise prepare() et execute()                                                                                                    |
-|       | 7      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |                                                                                                                                                           |                                                                                                                                                                                                                            |
+| 23:55 | 7      | - ajout de la page retour.php afin de permettre d'enregistrer un retour grace a la methode post                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | - verification du format de l'enregistrement annee-mois-jour                                                                                              | - utilisation de date('Y-m-d')                                                                                                                                                                                             |
 
 ### Questions posées par le TP
 
@@ -84,19 +84,31 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
-- **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+- **Requête avec concaténation** (copiez la ligne de code) : `SELECT * FROM equipements WHERE designation LIKE '%$q%' ORDER BY reference`
+- **Recherche normale** (valeur saisie et résultat) : Valeur saisie : "Cam", Resultat : l'equipement Caméra s'est affiché
+- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication : `SELECT * FROM equipements WHERE designation LIKE '%' OR '1'='1%' ORDER BY reference`. Resultat : tout s'est affiche. Explication : ca retourne toutes les designations qui ne sont pas nulles.
+- **Correction appliquée** (copiez la ligne de code) : 
+  ```sql 
+$q = $_GET['q'] ?? '';
+$sql = "SELECT * FROM equipements
+WHERE designation LIKE :q
+ORDER BY reference";
+$stmt = $pdo->prepare($sql);
+$stmt->execute([
+'q' => '%' . $q . '%'
+]);
+$equipements = $stmt->fetchAll();
+  ```
+- **Résultat après correction** : la recherche fonctionne normalement
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** : `<?= $pret['emprunteur'] ?>`
+- **Valeur enregistrée** : `<script>alert('XSS')</script>
+- **Comportement observé dans la page** : affichage de fentre d'alerte xss s'affiche
+- **Explication** : le navigateur interprete la valeur saisie comme du code JS
+- **Correction appliquée et résultat** : `<?= e($pret['emprunteur']) ?>`.
+  Resultat : ca permet d'echapper aux caracteres speciaux
 
 ---
 
@@ -161,7 +173,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 ### Échange n° 4
 
 - **Partie / niveau** : partie 6, niveau 2
-- **Essai seul avant le prompt** (durée, résultat) : 10min. Je n'ai pas su faire la requete preparee en se basant de l'injection sql.
+- **Essai seul avant le prompt** (durée, résultat) : 11min. Je n'ai pas su faire la requete preparee en se basant de l'injection sql.
 - **Prompt envoyé** : "$q = $_GET['q'] ?? '';  
 $sql = "SELECT * FROM equipements  
 WHERE designation LIKE '%' OR '1'='1%'  
@@ -187,6 +199,16 @@ $equipements = $stmt->fetchAll();
 - **Réponse rejetée ou modifiée**, avec la raison : -
 - **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : relecture du code et test dans le navigateur
 - **Apprentissage** (une phrase, avec vos mots) : on utilise les requetes preparees surtout quand les donnees proviennent de l'utilisateur et qu'on doit faire appel a une requete SQL
+
+### Échange n° 5
+
+- **Partie / niveau** : partie 7, niveau 3
+- **Essai seul avant le prompt** (durée, résultat) : 10min. Je veux verifier comment garder l'enregistrement sql au format annee-mois-jour
+- **Prompt envoyé** : "comment garder le format date annee-mois-jour lors d'un enregistrement en sqlite sur php?"
+- **Réponse retenue** (résumé) : `$date = date('Y-m-d');`
+- **Réponse rejetée ou modifiée**, avec la raison : -
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : documentation php
+- **Apprentissage** (une phrase, avec vos mots) : pour garder un format annee-mois-jour pour sqlite sur php on utilise date('Y-m-d')
 
 ---
 
