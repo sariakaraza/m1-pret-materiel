@@ -1,7 +1,7 @@
 <?php
 
-const RACINE = dirname(__DIR__);
+const RACINE = __DIR__ . '/..';
 
-const DB_FILE = RACINE . '/data/pret.sqlite';
+define('DB_FILE', RACINE . '/data/pret.sqlite');
 
 const NOM_APPLICATION = 'PRET MATERIEL';
