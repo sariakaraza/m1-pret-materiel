@@ -35,20 +35,20 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ## 2. Journal des étapes
 
-| Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
-|---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
-| | 6 | | | |
+| Heure | Partie | Actions réalisées                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Difficulté rencontrée                                      | Solution trouvée                    |
+| ----- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ----------------------------------- |
+| 16:20 | 1      - creation de public/index.php avec le contenu donne<br>- lorsqu'on visite `/` on a :<br>Méthode : GET<br>URI      : /<br>Chemin   : /<br>Requête  :<br>- lorsqu'on visite `/equipements` on a :<br>Méthode : GET<br>URI      : /equipements/<br>Chemin   : /equipements/<br>Requête  :<br>-  lorsqu'on visite `/equipements/3?q=cam` on a :<br>Méthode : GET<br>URI      : /equipements/3?q=cam<br>Chemin   : /equipements/3<br>Requête  : q=cam<br>- lorsqu'on visite `/n-importe-quoi` on a : <br>Méthode : GET<br>URI      : /n-importe-quoi<br>Chemin   : /n-importe-quoi<br>Requête  :<br>- completer srx/helpers.php et creer une fonction qui renvoie le chemin demandé sans paramètres ni barre finale<br>- configurer src/config.php et srx/db.php avec une connexion ouverte qu'une seule fois -  | - renvoi du chemin demandé sans paramètres ni barre finale | - on utlise parse_url( ) et rtrim() |
+|       | 2                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |                                                            |                                     |
+|       | 3                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |                                                            |                                     |
+|       | 4                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |                                                            |                                     |
+|       | 5                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |                                                            |                                     |
+|       | 6                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |                                                            |                                     |
 
 ### Questions posées par le TP
 
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
-> Réponse :
+> Réponse : avant rtrim `/equipements` et `/equipements/` ne correspondent pas exactement a la meme chaine de caracteres et apres rtrim, le chemin est identique. `public/` est passé en racine du serveur plutôt que `seance-03/` car public car on y met les fichiers directements accessibles au navigateur, comme l'index et ca sert a proteger les autres fichiers car si c'est seance-03 en serveur on pourra acceder au condiguration etc
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
@@ -95,13 +95,21 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : partie 1, niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : 10mn, probleme dans les fonctions qui retournent le chemin 
+- **Prompt envoyé** : "donne moi un exemple d'une fonction qui renvoie le chemin demandé sans paramètres ni barre finale tout en me l'expliquant"
+- **Réponse retenue (résumé)** : 
+  ```php
+  function obtenirChemin() {
+    $chemin = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+
+    return rtrim($chemin, '/');
+}
+  ```
+
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : test
+- **Apprentissage (une phrase, avec vos mots)** : parse_url() extrait le chemin sans les params et rtrim() supprime la barre finale
 
 ### Échange n° 2
 
