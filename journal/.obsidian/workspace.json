@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "seance-02/journal-seance-02.md",
+                "file": "seance-03/journal-seance-03.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "journal-seance-02"
+              "title": "journal-seance-03"
             }
           }
         ]
@@ -102,7 +102,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "seance-02/journal-seance-02.md",
+                "file": "seance-03/journal-seance-03.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -121,7 +121,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "seance-02/journal-seance-02.md",
+                "file": "seance-03/journal-seance-03.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -164,7 +164,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "seance-02/journal-seance-02.md",
+                "file": "seance-03/journal-seance-03.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -193,8 +193,10 @@
   },
   "active": "027bf5f3ddb774c0",
   "lastOpenFiles": [
-    "seance-01/journal-seance-01.md",
     "seance-02/journal-seance-02.md",
+    "seance-03/journal-seance-03.md",
+    "seance-03",
+    "seance-01/journal-seance-01.md",
     "seance-02/captures/resultat-apres-enregistrement.png",
     "seance-02/captures/Image collée.png",
     "seance-02/captures/bouton-enregistrer-retour.png",
